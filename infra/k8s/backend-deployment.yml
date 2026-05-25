@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-chatbot-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-chatbot-backend
+  template:
+    metadata:
+      labels:
+        app: ai-chatbot-backend
+    spec:
+      containers:
+        - name: backend
+          image: ai-chatbot-backend:latest
+          ports:
+            - containerPort: 8000

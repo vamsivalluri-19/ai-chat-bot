@@ -1,0 +1,26 @@
+{
+  "name": "ai-chatbot",
+  "version": "1.0.0",
+  "description": "Production-grade multi-agent AI chatbot platform",
+  "private": true,
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend",
+    "services/*",
+    "shared/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/frontend & npm run dev --workspace=apps/backend",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "test:unit": "npm run test:unit --workspaces",
+    "test:e2e": "npm run test:e2e --workspaces",
+    "lint": "eslint . --ext .ts,.tsx",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0"
+  }
+}

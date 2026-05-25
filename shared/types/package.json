@@ -1,0 +1,11 @@
+{
+  "name": "@ai-chat-bot/shared-types",
+  "private": true,
+  "version": "0.1.0",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "scripts": {
+    "build": "echo \"shared types are source-only\"",
+    "test": "echo \"no tests\""
+  }
+}
