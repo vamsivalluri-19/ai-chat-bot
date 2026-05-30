@@ -226,49 +226,33 @@ def _answer_general(question: str) -> str:
     style = _question_style(question)
 
     if style == "definition":
-        return (
-            f"{subject.capitalize()} usually refers to the main idea, concept, or system behind the topic. "
-            "If you want, I can give a beginner-friendly explanation, a technical breakdown, or an example."
-        )
+        return f"{subject.capitalize()}: a concise definition is — the main idea or system behind the topic."
 
     if style == "how_to":
         return (
-            f"A practical way to {subject} is to define the goal, list the smallest steps, and try the first step quickly. "
-            "If you want, I can turn that into a checklist or code example."
+            f"To {subject}, define the goal, list the smallest steps, and try the first step quickly."
         )
 
     if style == "why":
-        return (
-            f"The reason {subject} depends on context, constraints, and the outcome you want. "
-            "If you share the situation, I can narrow it down to the most likely cause or tradeoff."
-        )
+        return f"Because {subject}, the likely reasons depend on context and tradeoffs; share details for a specific cause."
 
     if style == "compare":
-        return (
-            f"I can compare {subject}, but I need both sides. Try asking in the form 'compare X and Y' and I will break down the differences clearly."
-        )
+        return f"Ask 'compare X and Y' and I will list clear differences between the two."
 
     if style == "advice":
-        return (
-            f"Yes, you can usually explore {subject}, but the right answer depends on your goal and constraints. "
-            "If you give me the exact context, I can recommend the safer or better option."
-        )
+        return f"Often yes, but it depends on your goals and constraints; provide context for a concrete recommendation."
 
     if any(word in question.lower() for word in ["code", "bug", "error", "fix", "build", "api", "sql", "react", "python", "javascript"]):
         return (
-            f"For {subject}, I would start by checking the inputs, the expected output, and the failing step. "
-            "If you paste the code or error message, I can help debug it directly."
+            f"Start by checking inputs, expected output, and the failing step for {subject}. Paste the code or error to debug."
         )
 
     if any(word in question.lower() for word in ["idea", "plan", "strategy", "recommend", "suggest"]):
         return (
-            f"For {subject}, the best next step is to narrow the goal, compare a few options, and pick the one with the lowest risk. "
-            "If you want, I can give you a concrete plan or recommendation."
+            f"Narrow the goal, compare a few options, and pick the lowest-risk choice for {subject}. I can provide a concrete plan."
         )
 
-    return (
-        f"I can help with {subject}. Share the goal, the context, or an example, and I will give you a more specific answer."
-    )
+    return f"Tell me the goal, context, or an example for {subject} and I'll provide a specific answer."
 
 
 def _topic_lookup(topic: str) -> TopicAnswer | None:
@@ -277,14 +261,14 @@ def _topic_lookup(topic: str) -> TopicAnswer | None:
     if normalized in KNOWN_TOPICS:
         return KNOWN_TOPICS[normalized]
 
+    if "javascript" in normalized or normalized == "js":
+        return KNOWN_TOPICS["javascript"]
+
     if "java" in normalized:
         return KNOWN_TOPICS["java"]
 
     if "python" in normalized:
         return KNOWN_TOPICS["python"]
-
-    if "javascript" in normalized or normalized == "js":
-        return KNOWN_TOPICS["javascript"]
 
     if "react" in normalized:
         return KNOWN_TOPICS["react"]
